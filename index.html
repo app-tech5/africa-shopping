@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFRICA SHOPPING - Chaussures & Sacs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#2563eb',
+                        'primary-orange': '#f97316',
+                        'dark-gray': '#1f2937',
+                        'light-cream': '#fef7ed'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-dark-gray sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-shopping-bag text-2xl text-primary-orange"></i>
+                    <div>
+                        <h1 class="text-white font-bold text-xl">AFRICA SHOPPING</h1>
+                        <p class="text-primary-orange text-xs">Mode & Accessoires</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="cart-btn" class="relative bg-primary-orange p-3 rounded-full hover:bg-orange-600 transition-all">
+                        <i class="fas fa-shopping-cart text-white text-lg"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+                    </button>
+                    <button id="menu-toggle" class="md:hidden text-primary-orange">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#products" class="text-white py-2 px-4 rounded hover:bg-gray-700">Produits</a>
+                    <a href="#contact" class="text-white py-2 px-4 rounded hover:bg-gray-700">Contact</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="products" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12 text-dark-gray" data-aos="fade-up">
+                <i class="fas fa-star text-primary-orange mr-3"></i>Nos Produits
+            </h2>
+            
+            <div class="flex justify-center mb-8" data-aos="fade-up">
+                <div class="bg-gray-100 rounded-full p-2 shadow-md pl-4 pt-4">
+                    <button id="filter-all" class="filter-btn bg-primary-orange text-white px-6 py-2 rounded-full mx-2 font-semibold transition-all hover:bg-orange-600 mb-2">Tout Voir</button>
+                    <button id="filter-chaussures" class="filter-btn bg-white text-gray-700 px-6 py-2 rounded-full mx-2 font-semibold transition-all hover:bg-primary-orange hover:text-white">Chaussures</button>
+                    <button id="filter-sacs" class="filter-btn bg-white text-gray-700 px-6 py-2 rounded-full mx-2 font-semibold transition-all hover:bg-primary-orange hover:text-white">Sacs</button>
+                </div>
+            </div>
+            
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl w-full max-w-md max-h-[90vh] overflow-hidden shadow-xl">
+                <div class="flex justify-between items-center p-6 border-b bg-primary-orange">
+                    <h3 class="text-xl font-bold text-white">
+                        <i class="fas fa-shopping-cart mr-3"></i>Mon Panier
+                    </h3>
+                    <button id="close-cart" class="text-white hover:text-gray-200 bg-white/20 rounded-full p-2">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
+                </div>
+                <div id="cart-items" class="p-6 max-h-64 overflow-y-auto">
+                    <p class="text-center text-gray-500 py-8">Votre panier est vide</p>
+                </div>
+                <div class="p-6 border-t bg-gray-50">
+                    <div id="cart-total" class="text-xl font-bold text-center mb-4 text-dark-gray">Total: 0 FCFA</div>
+                    <button id="checkout-btn" class="w-full bg-primary-blue text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all">
+                        <i class="fas fa-credit-card mr-2"></i>Finaliser la Commande
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-shopping-bag text-xl text-primary-orange"></i>
+                        <h4 class="text-primary-orange font-bold text-xl">AFRICA SHOPPING</h4>
+                    </div>
+                    <p class="text-gray-300 mb-4">Votre boutique de chaussures et sacs en ligne</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-primary-orange transition-colors"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-primary-orange transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-primary-orange transition-colors"><i class="fab fa-whatsapp text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-primary-orange font-bold text-lg mb-4">Contact</h4>
+                    <div class="space-y-2 text-sm text-gray-300">
+                        <p><i class="fas fa-envelope mr-2 text-primary-orange"></i>contact@africashopping.com</p>
+                        <p><i class="fas fa-phone mr-2 text-primary-orange"></i>+237 6XX XXX XXX</p>
+                        <p><i class="fas fa-map-marker-alt mr-2 text-primary-orange"></i>Douala, Cameroun</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-primary-orange font-bold text-lg mb-4">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="flex-1 px-3 py-2 text-gray-800 rounded-l-lg text-sm">
+                        <button class="bg-primary-orange px-4 py-2 rounded-r-lg hover:bg-orange-600 text-white">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 AFRICA SHOPPING. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            // Chaussures Hommes
+            {
+                id: 1, 
+                name: "Chaussures Oxford Élégantes", 
+                description: "Chaussures de ville en cuir avec détails perforés", 
+                price: 25000, 
+                category: "chaussures", 
+                image: "img/africa1.jpeg", 
+                badge: "Classique",
+                type: "homme"
+            },
+            {
+                id: 2, 
+                name: "Sandales FENDI Beige", 
+                description: "Sac à main FENDI avec chaîne dorée - Style élégant", 
+                price: 55000, 
+                category: "sacs", 
+                image: "img/africa2.jpeg", 
+                badge: "Designer",
+                type: "femme"
+            },
+            {
+                id: 3, 
+                name: "Talons Blancs à Fleurs", 
+                description: "Sandales à talons hauts avec détails floraux", 
+                price: 18000, 
+                category: "chaussures", 
+                image: "img/africa3.jpeg", 
+                badge: "Élégant",
+                type: "femme"
+            },
+            {
+                id: 4, 
+                name: "Sac FENDI Noir", 
+                description: "Sac à main FENDI noir avec chaîne dorée", 
+                price: 58000, 
+                category: "sacs", 
+                image: "img/africa4.jpeg", 
+                badge: "Premium",
+                type: "femme"
+            },
+            {
+                id: 5, 
+                name: "Sandales Colorées", 
+                description: "Sandales confortables en plusieurs couleurs", 
+                price: 12000, 
+                category: "chaussures", 
+                image: "img/africa5.jpeg", 
+                badge: "Confort",
+                type: "femme"
+            },
+            {
+                id: 6, 
+                name: "Mules ZARA", 
+                description: "Mules en cuir dans plusieurs coloris", 
+                price: 15000, 
+                category: "chaussures", 
+                image: "img/africa6.jpeg", 
+                badge: "Tendance",
+                type: "femme"
+            },
+            {
+                id: 7, 
+                name: "Sandales Louis Vuitton", 
+                description: "Sandales plates avec logo LV - Plusieurs couleurs", 
+                price: 35000, 
+                category: "chaussures", 
+                image: "img/africa7.jpeg", 
+                badge: "Luxe",
+                type: "femme"
+            },
+            {
+                id: 8, 
+                name: "Sandales ZARA Confort", 
+                description: "Sandales plates ZARA avec semelle texturée", 
+                price: 14000, 
+                category: "chaussures", 
+                image: "img/africa8.jpeg", 
+                badge: "Nouveau",
+                type: "femme"
+            },
+            {
+                id: 9, 
+                name: "Sandales Dorées", 
+                description: "Sandales plates dorées avec nœud décoratif", 
+                price: 16000, 
+                category: "chaussures", 
+                image: "img/africa9.jpeg", 
+                badge: "Brillant",
+                type: "femme"
+            },
+            {
+                id: 10, 
+                name: "Sac CHANEL Rouge", 
+                description: "Sac matelassé rouge avec chaîne dorée", 
+                price: 75000, 
+                category: "sacs", 
+                image: "img/africa10.jpeg", 
+                badge: "Iconique",
+                type: "femme"
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        $(document).ready(function() {
+            AOS.init({duration: 800, once: true});
+            loadProducts();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            $('#menu-toggle').click(() => $('#mobile-menu').toggle());
+            $('#cart-btn, #close-cart').click(() => $('#cart-modal').toggle());
+            $('#filter-all').click(() => filterProducts('all'));
+            $('#filter-chaussures').click(() => filterProducts('chaussures'));
+            $('#filter-sacs').click(() => filterProducts('sacs'));
+            $('#checkout-btn').click(checkout);
+            
+            $(document).click(function(e) {
+                if ($(e.target).is('#cart-modal')) $('#cart-modal').hide();
+            });
+        }
+
+        function loadProducts(filter = 'all') {
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            const grid = $('#products-grid');
+            
+            // Update filter buttons
+            $('.filter-btn').removeClass('bg-primary-orange text-white').addClass('bg-white text-gray-700');
+            $(`#filter-${filter}`).removeClass('bg-white text-gray-700').addClass('bg-primary-orange text-white');
+            
+            grid.html(filtered.map(product => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-105 transition-all duration-300 group" data-aos="fade-up">
+                    <div class="h-48 relative overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 hidden items-center justify-center">
+                            <i class="fas fa-${product.category === 'chaussures' ? 'shoe-prints' : 'handbag'} text-4xl text-gray-400"></i>
+                        </div>
+                        <span class="absolute top-3 right-3 bg-primary-orange text-white text-xs px-2 py-1 rounded-full font-semibold">
+                            ${product.badge}
+                        </span>
+                        <div class="absolute bottom-3 left-3 bg-black/50 text-white px-2 py-1 rounded text-xs">
+                            ${product.type || 'Unisexe'}
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-lg mb-2 text-dark-gray group-hover:text-primary-blue transition-colors">${product.name}</h4>
+                        <p class="text-gray-600 text-sm mb-3 leading-relaxed">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary-blue font-bold text-lg">${product.price.toLocaleString()} FCFA</span>
+                            <button onclick="addToCart(${product.id})" class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-orange-600 transition-all transform hover:scale-105">
+                                <i class="fas fa-plus mr-1"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join(''));
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            loadProducts(category);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartUI();
+            showToast('Produit ajouté au panier!', 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            $('#cart-count').text(totalItems);
+            
+            const cartItems = $('#cart-items');
+            const cartTotal = $('#cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.html('<p class="text-center text-gray-500 py-8">Votre panier est vide</p>');
+                cartTotal.text('Total: 0 FCFA');
+                return;
+            }
+            
+            cartItems.html(cart.map(item => `
+                <div class="flex justify-between items-center py-3 border-b last:border-b-0 hover:bg-gray-50 rounded px-2">
+                    <div class="flex-1">
+                        <h5 class="font-semibold text-dark-gray">${item.name}</h5>
+                        <p class="text-gray-600 text-sm">Quantité: ${item.quantity}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-primary-blue">${(item.price * item.quantity).toLocaleString()} FCFA</p>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 text-sm bg-red-50 px-2 py-1 rounded mt-1">
+                            <i class="fas fa-trash mr-1"></i>Supprimer
+                        </button>
+                    </div>
+                </div>
+            `).join(''));
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.text(`Total: ${total.toLocaleString()} FCFA`);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Votre panier est vide!', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            showToast(`Commande confirmée! Total: ${total.toLocaleString()} FCFA`, 'success');
+            cart = [];
+            updateCartUI();
+            $('#cart-modal').hide();
+        }
+
+        function showToast(message, type = 'success') {
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const toast = $(`
+                <div class="fixed top-20 right-4 z-50 px-6 py-3 rounded-lg text-white font-semibold transform translate-x-full transition-all duration-500 ${bgColor} shadow-xl">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'exclamation-triangle'} mr-2"></i>
+                    ${message}
+                </div>
+            `);
+            
+            $('body').append(toast);
+            setTimeout(() => toast.removeClass('translate-x-full'), 100);
+            setTimeout(() => {
+                toast.addClass('translate-x-full');
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        // Smooth scroll
+        $('a[href^="#"]').click(function(e) {
+            e.preventDefault();
+            const target = $($(this).attr('href'));
+            if (target.length) {
+                $('html, body').animate({scrollTop: target.offset().top - 80}, 600);
+            }
+        });
+    </script>
+</body>
+</html>
